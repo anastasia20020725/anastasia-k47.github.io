@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anastasia · @a_nastasia_k.47</title>
+
+  <!-- Elegant serif + clean sans-serif fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      /* Background & Card Colors */
+      --bg-top: #ffeff4;
+      --bg-mid: #ffe6ee;
+      --bg-bottom: #ffedf3;
+      --card-bg: #ffffff;
+
+      /* Text & Accent Colors */
+      --gold: #b48a3e;
+      --text-main: #2a2426;
+      --text-muted: #6e6367;
+      --rose-dark: #b94c70;
+      --rose-light: #e77aa0;
+      --rose-border: #ead2da;
+      --rose-soft-bg: #fdf2f6;
+      --live-red: #dc3c59;
+      --black-btn: #0e0e10;
+
+      /* Shadows */
+      --card-shadow: 0 12px 32px rgba(185, 76, 112, 0.08);
+      --btn-shadow: 0 8px 20px rgba(185, 76, 112, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding: 40px 18px 48px;
+    }
+
+    /* ================================
+       FALLING SAKURA PETALS BACKGROUND
+       ================================ */
+    #sakura-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      width: 14px;
+      height: 10px;
+      background: linear-gradient(135deg, #ffd1e1 0%, #f59bb9 100%);
+      border-radius: 80% 10% 80% 10%;
+      opacity: 0.75;
+      animation: fall linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg) rotateX(0deg);
+      }
+      50% {
+        transform: translate3d(var(--sway, 40px), 50vh, 0) rotate(180deg) rotateX(60deg);
+      }
+      100% {
+        transform: translate3d(calc(var(--sway, 40px) * -0.4), 115vh, 0) rotate(360deg) rotateX(120deg);
+      }
+    }
+
+    /* ================================
+       MAIN PAGE CONTAINER
+       ================================ */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* ================================
+       PROFILE HEADER
+       ================================ */
+    .profile {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .avatar-wrap {
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      padding: 4px;
+      background: var(--rose-dark);
+      box-shadow: 0 12px 28px rgba(185, 76, 112, 0.2);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #f8dde7;
+    }
+
+    .live-badge {
+      display: inline-block;
+      background: var(--live-red);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(220, 60, 89, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .name {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .handle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .bio {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: #3f3639;
+      max-width: 440px;
+    }
+
+    /* ================================
+       WHITE CARDS
+       ================================ */
+    .card {
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+    }
+
+    .card-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+
+    .card-title.uppercase {
+      font-size: 1.45rem;
+      letter-spacing: 0.06em;
+    }
+
+    .card-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    /* ================================
+       COMMUNITY BUTTON + COPY BOX + QR
+       ================================ */
+    .btn-gradient {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 22px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--rose-light) 0%, var(--rose-dark) 100%);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: var(--btn-shadow);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      margin-bottom: 18px;
+    }
+
+    .btn-gradient:hover {
+      transform: translateY(-2px);
+      opacity: 0.96;
+    }
+
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--rose-soft-bg);
+      border-radius: 14px;
+      padding: 8px 10px 8px 14px;
+      margin-bottom: 22px;
+    }
+
+    .copy-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: left;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      background: #ffffff;
+      color: var(--rose-dark);
+      border: 1px solid #f0dbe3;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .copy-btn:hover {
+      background: #fff5f8;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.96);
+    }
+
+    .qr-wrap {
+      display: inline-flex;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid #f2e4ea;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(185, 76, 112, 0.06);
+      margin-bottom: 12px;
+    }
+
+    .qr-wrap img {
+      width: 148px;
+      height: 148px;
+      display: block;
+    }
+
+    .qr-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ================================
+       SOCIAL LINK BUTTONS
+       ================================ */
+    .social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-black {
+      background: var(--black-btn);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(14, 14, 16, 0.16);
+    }
+
+    .btn-black:hover {
+      background: #222226;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid var(--rose-border);
+    }
+
+    .btn-outline:hover {
+      background: #fff9fb;
+      border-color: #d9a7b8;
+    }
+
+    /* Bottom info pills inside "Folge mir" */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--rose-border);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Second channel card tweaks */
+    .second-channel-text {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .second-channel-text strong {
+      color: var(--text-main);
+    }
+
+    /* ================================
+       FOOTER
+       ================================ */
+    footer {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 6px 0 12px;
+    }
+
+    @media (max-width: 480px) {
+      .name {
+        font-size: 2.35rem;
+      }
+      .card {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Falling sakura petals container -->
+  <div id="sakura-layer" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- PROFILE SECTION -->
+    <header class="profile">
+      <div class="avatar-wrap">
+        <!-- EDIT THIS: Put your profile photo in the same folder and update the filename -->
+        <img src="Gemini_Generated_Image_258bf6c49ea33123.jpeg" alt="Anastasia" />
+      </div>
+
+      <span class="live-badge">LIVE</span>
+
+      <h1 class="name">Anastasia</h1>
+      <p class="handle">@a_nastasia_k.47 · 🌸 🦁</p>
+      <p class="bio">
+        Willkommen in meiner kleinen Kirschblüten-Welt!<br />
+        Komm in meine TikTok-Community und sei bei jedem LIVE dabei. 💗
+      </p>
+    </header>
+
+    <!-- CARD 1: SAKURA FLOWERS COMMUNITY -->
+    <section class="card">
+      <h2 class="card-title uppercase">🌸 SAKURA FLOWERS 🌸</h2>
+      <p class="card-subtitle">Let's form a community!</p>
+
+      <a
+        class="btn-gradient"
+        href="https://tiktok.me/group/ZGd46fWEM/"
+        target="_blank"
+        rel="noopener"
+      >
+        💬 Jetzt der Gruppe beitreten
+      </a>
+
+      <div class="copy-box">
+        <span class="copy-url" id="group-url">https://tiktok.me/group/ZGd46fWEM/</span>
+        <button class="copy-btn" type="button" id="copy-btn">Kopieren</button>
+      </div>
+
+      <div class="qr-wrap">
+        <!-- Auto-generates a pink scannable QR code matching your group link -->
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://tiktok.me/group/ZGd46fWEM/&color=b94c70&bgcolor=ffffff"
+          alt="QR-Code für die TikTok-Gruppe"
+        />
+      </div>
+      <p class="qr-caption">QR-Code mit dem Handy scannen, um direkt beizutreten</p>
+    </section>
+
+    <!-- CARD 2: FOLGE MIR -->
+    <section class="card">
+      <h2 class="card-title">Folge mir</h2>
+
+      <div class="social-list">
+        <!-- EDIT THESE: Replace the href URLs with your exact profile links -->
+        <a
+          class="btn-pill btn-black"
+          href="https://www.tiktok.com/@a_nastasia_k.47"
+          target="_blank"
+          rel="noopener"
+        >
+          🎵 TikTok · @a_nastasia_k.47
+        </a>
+
+        <a
+          class="btn-pill btn-outline"
+          href="https://www.youtube.com/@CocoSykes257"
+          target="_blank"
+          rel="noopener"
+        >
+          ▶️ YouTube · CocoSykes257
+        </a>
+
+        <a
+          class="btn-pill btn-outline"
+          href="https://www.twitch.tv/Destructor696X"
+          target="_blank"
+          rel="noopener"
+        >
+          🎮 Twitch · Destructor696X
+        </a>
+
+        <a
+          class="btn-pill btn-outline"
+          href="https://www.instagram.com/http_ungeraechtewelt_999"
+          target="_blank"
+          rel="noopener"
+        >
+          📸 Instagram · http_ungeraechtewelt_999
+        </a>
+
+        <a
+          class="btn-pill btn-outline"
+          href="https://discord.gg/77fAjY7KcX"
+          target="_blank"
+          rel="noopener"
+        >
+          💬 Discord · Server beitreten
+        </a>
+      </div>
+
+      <div class="tag-row">
+        <span class="tag-pill">🍑 PEACH AGENCY</span>
+        <span class="tag-pill">💗 Unterstützt: Save the Children</span>
+      </div>
+    </section>
+
+    <!-- CARD 3: MEIN ZWEITER KANAL -->
+    <section class="card">
+      <h2 class="card-title">📚 Mein zweiter Kanal</h2>
+      <p class="second-channel-text">
+        <strong>Sprachkurs_2002</strong> · Deutsch lernen ohne Stress 🇩🇪�?br />
+        Tipps, Vokabeln &amp; Alltagssprache für dich
+      </p>
+
+      <a
+        class="btn-pill btn-black"
+        href="https://www.tiktok.com/@sprachkurs_2002"
+        target="_blank"
+        rel="noopener"
+      >
+        🎵 TikTok · @sprachkurs_2002
+      </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>© 2026 Anastasia 🌸</footer>
+  </main>
+
+  <script>
+    // Generate smooth falling sakura petals
+    const sakuraLayer = document.getElementById("sakura-layer");
+    const petalCount = 24;
+
+    for (let i = 0; i < petalCount; i++) {
+      const petal = document.createElement("span");
+      petal.className = "petal";
+
+      const size = Math.random() * 8 + 8; // 8px to 16px
+      const left = Math.random() * 100; // 0% to 100% width
+      const duration = Math.random() * 8 + 10; // 10s to 18s
+      const delay = Math.random() * -18; // already falling on page load
+      const sway = (Math.random() - 0.5) * 90; // left/right drift
+
+      petal.style.width = `${size}px`;
+      petal.style.height = `${size * 0.72}px`;
+      petal.style.left = `${left}%`;
+      petal.style.opacity = (Math.random() * 0.4 + 0.4).toFixed(2);
+      petal.style.animationDuration = `${duration}s`;
+      petal.style.animationDelay = `${delay}s`;
+      petal.style.setProperty("--sway", `${sway}px`);
+
+      sakuraLayer.appendChild(petal);
+    }
+
+    // Copy link button functionality
+    const copyBtn = document.getElementById("copy-btn");
+    const groupUrl = document.getElementById("group-url").textContent.trim();
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(groupUrl);
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = groupUrl;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+      }
+
+      copyBtn.textContent = "Kopiert!";
+      setTimeout(() => {
+        copyBtn.textContent = "Kopieren";
+      }, 1800);
+    });
+  </script>
+</body>
+</html>
