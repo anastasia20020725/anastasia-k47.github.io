@@ -13,20 +13,22 @@
   <style>
     :root {
       --bg-top: #ffeff4;
-      --bg-mid: #ffe6ee;
-      --bg-bottom: #ffedf3;
-      --card-bg: #ffffff;
+      --bg-mid: #ffe3ed;
+      --bg-bottom: #fff0f5;
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-border: rgba(234, 210, 218, 0.75);
       --gold: #b48a3e;
+      --gold-light: #d8b26a;
       --text-main: #2a2426;
       --text-muted: #6e6367;
       --rose-dark: #b94c70;
-      --rose-light: #e77aa0;
+      --rose-light: #ec7fa5;
       --rose-border: #ead2da;
-      --rose-soft-bg: #fdf2f6;
+      --rose-soft-bg: #fdf0f5;
       --live-red: #dc3c59;
-      --black-btn: #0e0e10;
-      --card-shadow: 0 12px 32px rgba(185, 76, 112, 0.08);
-      --btn-shadow: 0 8px 20px rgba(185, 76, 112, 0.25);
+      --black-btn: #111114;
+      --card-shadow: 0 14px 38px rgba(185, 76, 112, 0.11);
+      --btn-shadow: 0 10px 24px rgba(185, 76, 112, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,13 +36,20 @@
     body {
       font-family: "Inter", system-ui, -apple-system, sans-serif;
       color: var(--text-main);
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 85% 22%, rgba(255, 214, 229, 0.75) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(244, 206, 146, 0.2) 0%, transparent 50%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
-      padding: 40px 18px 48px;
+      padding: 44px 18px 52px;
     }
 
+    /* ================================
+       FALLING SAKURA FLOWERS & PETALS
+       ================================ */
     #sakura-layer {
       position: fixed;
       inset: 0;
@@ -49,24 +58,38 @@
       z-index: 0;
     }
 
-    .petal {
+    .sakura-item {
       position: absolute;
-      top: -40px;
-      width: 14px;
-      height: 10px;
-      background: linear-gradient(135deg, #ffd1e1 0%, #f59bb9 100%);
-      border-radius: 80% 10% 80% 10%;
-      opacity: 0.75;
+      top: -60px;
       animation: fall linear infinite;
       will-change: transform;
+      filter: drop-shadow(0 3px 6px rgba(185, 76, 112, 0.16));
+    }
+
+    .petal {
+      background: linear-gradient(135deg, #ffd8e6 0%, #f48fb1 100%);
+      border-radius: 85% 10% 85% 15%;
+    }
+
+    .blossom {
+      display: block;
     }
 
     @keyframes fall {
-      0% { transform: translate3d(0, -10vh, 0) rotate(0deg) rotateX(0deg); }
-      50% { transform: translate3d(var(--sway, 40px), 50vh, 0) rotate(180deg) rotateX(60deg); }
-      100% { transform: translate3d(calc(var(--sway, 40px) * -0.4), 115vh, 0) rotate(360deg) rotateX(120deg); }
+      0% {
+        transform: translate3d(0, -12vh, 0) rotate(0deg) rotateY(0deg);
+      }
+      50% {
+        transform: translate3d(var(--sway, 55px), 50vh, 0) rotate(180deg) rotateY(45deg);
+      }
+      100% {
+        transform: translate3d(calc(var(--sway, 55px) * -0.35), 118vh, 0) rotate(360deg) rotateY(0deg);
+      }
     }
 
+    /* ================================
+       PAGE ENTRANCE & LAYOUT
+       ================================ */
     .container {
       position: relative;
       z-index: 1;
@@ -75,9 +98,25 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 24px;
+      gap: 26px;
     }
 
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile, .card {
+      animation: riseIn 0.65s ease both;
+    }
+
+    .card:nth-of-type(1) { animation-delay: 0.08s; }
+    .card:nth-of-type(2) { animation-delay: 0.16s; }
+    .card:nth-of-type(3) { animation-delay: 0.24s; }
+
+    /* ================================
+       PROFILE HEADER
+       ================================ */
     .profile {
       text-align: center;
       display: flex;
@@ -86,13 +125,15 @@
     }
 
     .avatar-wrap {
-      width: 168px;
-      height: 168px;
+      width: 176px;
+      height: 176px;
       border-radius: 50%;
-      padding: 4px;
-      background: var(--rose-dark);
-      box-shadow: 0 12px 28px rgba(185, 76, 112, 0.2);
-      margin-bottom: 14px;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--rose-dark) 0%, var(--rose-light) 55%, var(--gold-light) 100%);
+      box-shadow:
+        0 14px 32px rgba(185, 76, 112, 0.24),
+        0 0 0 6px rgba(255, 255, 255, 0.55);
+      margin-bottom: 16px;
       overflow: hidden;
     }
 
@@ -107,53 +148,85 @@
 
     .live-badge {
       display: inline-block;
-      background: var(--live-red);
+      background: linear-gradient(90deg, #e64564 0%, #cc2d4c 100%);
       color: #ffffff;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 5px 14px;
+      padding: 5px 15px;
       border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(220, 60, 89, 0.35);
+      box-shadow: 0 4px 14px rgba(220, 60, 89, 0.4);
       margin-bottom: 16px;
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 4px 14px rgba(220, 60, 89, 0.35), 0 0 0 0 rgba(220, 60, 89, 0.35); }
+      50% { box-shadow: 0 4px 18px rgba(220, 60, 89, 0.5), 0 0 0 8px rgba(220, 60, 89, 0); }
     }
 
     .name {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 2.8rem;
+      font-size: 2.95rem;
       font-weight: 800;
-      color: var(--gold);
+      background: linear-gradient(180deg, #c99d4e 0%, #9f752b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       line-height: 1.1;
       margin-bottom: 10px;
       letter-spacing: -0.01em;
+      filter: drop-shadow(0 2px 6px rgba(180, 138, 62, 0.15));
     }
 
-    .handle { font-size: 0.96rem; color: var(--text-muted); margin-bottom: 14px; font-weight: 500; }
-    .bio { font-size: 0.98rem; line-height: 1.55; color: #3f3639; max-width: 440px; }
+    .handle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
 
+    .bio {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #3f3639;
+      max-width: 440px;
+    }
+
+    /* ================================
+       FROSTED GLASS CARDS
+       ================================ */
     .card {
       width: 100%;
       background: var(--card-bg);
-      border-radius: 28px;
-      padding: 32px 26px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 30px;
+      padding: 34px 26px;
       text-align: center;
       box-shadow: var(--card-shadow);
     }
 
     .card-title {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       font-weight: 700;
       color: var(--text-main);
       margin-bottom: 8px;
       letter-spacing: 0.01em;
     }
 
-    .card-title.uppercase { font-size: 1.45rem; letter-spacing: 0.06em; }
+    .card-title.uppercase { font-size: 1.48rem; letter-spacing: 0.06em; }
     .card-subtitle { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 22px; }
 
+    /* ================================
+       BUTTONS, COPY BOX & QR
+       ================================ */
     .btn-gradient {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -167,11 +240,27 @@
       font-weight: 700;
       text-decoration: none;
       box-shadow: var(--btn-shadow);
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
       margin-bottom: 18px;
     }
 
-    .btn-gradient:hover { transform: translateY(-2px); opacity: 0.96; }
+    .btn-gradient::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.55s ease;
+    }
+
+    .btn-gradient:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(185, 76, 112, 0.34);
+    }
+
+    .btn-gradient:hover::after {
+      transform: translateX(100%);
+    }
 
     .copy-box {
       display: flex;
@@ -179,7 +268,8 @@
       justify-content: space-between;
       gap: 10px;
       background: var(--rose-soft-bg);
-      border-radius: 14px;
+      border: 1px solid #f4dce5;
+      border-radius: 15px;
       padding: 8px 10px 8px 14px;
       margin-bottom: 22px;
     }
@@ -198,28 +288,29 @@
       flex-shrink: 0;
       background: #ffffff;
       color: var(--rose-dark);
-      border: 1px solid #f0dbe3;
+      border: 1px solid #efd5df;
       border-radius: 999px;
       padding: 7px 16px;
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
     }
 
     .copy-btn:hover { background: #fff5f8; }
-    .copy-btn:active { transform: scale(0.96); }
+    .copy-btn:active { transform: scale(0.95); }
 
     .qr-wrap {
       display: inline-flex;
-      padding: 12px;
-      border-radius: 16px;
-      border: 1px solid #f2e4ea;
+      padding: 13px;
+      border-radius: 18px;
+      border: 1px solid #f2dce5;
       background: #ffffff;
-      box-shadow: 0 4px 14px rgba(185, 76, 112, 0.06);
+      box-shadow: 0 6px 18px rgba(185, 76, 112, 0.08);
       margin-bottom: 12px;
     }
 
-    .qr-wrap img { width: 148px; height: 148px; display: block; }
+    .qr-wrap img { width: 150px; height: 150px; display: block; }
     .qr-caption { font-size: 0.82rem; color: var(--text-muted); }
 
     .social-list { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
@@ -235,16 +326,35 @@
       text-decoration: none;
       font-size: 0.96rem;
       font-weight: 700;
-      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-pill:hover { transform: translateY(-2px); }
-    .btn-black { background: var(--black-btn); color: #ffffff; box-shadow: 0 6px 16px rgba(14, 14, 16, 0.16); }
-    .btn-black:hover { background: #222226; }
-    .btn-outline { background: #ffffff; color: var(--text-main); border: 1.5px solid var(--rose-border); }
-    .btn-outline:hover { background: #fff9fb; border-color: #d9a7b8; }
 
-    .tag-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+    .btn-black {
+      background: var(--black-btn);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(17, 17, 20, 0.18);
+    }
+
+    .btn-black:hover {
+      background: #232329;
+      box-shadow: 0 10px 22px rgba(17, 17, 20, 0.24);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+      border: 1.5px solid var(--rose-border);
+    }
+
+    .btn-outline:hover {
+      background: #fff7fa;
+      border-color: #d69db1;
+      box-shadow: 0 6px 16px rgba(185, 76, 112, 0.09);
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
 
     .tag-pill {
       display: inline-flex;
@@ -253,7 +363,7 @@
       padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--rose-border);
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.9);
       color: var(--text-muted);
       font-size: 0.78rem;
       font-weight: 600;
@@ -262,11 +372,17 @@
     .second-channel-text { font-size: 0.92rem; line-height: 1.55; color: var(--text-muted); margin-bottom: 20px; }
     .second-channel-text strong { color: var(--text-main); }
 
-    footer { font-size: 0.85rem; color: var(--text-muted); text-align: center; padding: 6px 0 12px; }
+    footer {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 8px 0 12px;
+    }
 
     @media (max-width: 480px) {
-      .name { font-size: 2.35rem; }
+      .name { font-size: 2.45rem; }
       .card { padding: 28px 20px; }
+      .avatar-wrap { width: 158px; height: 158px; }
     }
   </style>
 </head>
@@ -354,18 +470,54 @@
 
   <script>
     const sakuraLayer = document.getElementById("sakura-layer");
-    for (let i = 0; i < 24; i++) {
-      const petal = document.createElement("span");
-      petal.className = "petal";
-      const size = Math.random() * 8 + 8;
-      petal.style.width = `${size}px`;
-      petal.style.height = `${size * 0.72}px`;
-      petal.style.left = `${Math.random() * 100}%`;
-      petal.style.opacity = (Math.random() * 0.4 + 0.4).toFixed(2);
-      petal.style.animationDuration = `${Math.random() * 8 + 10}s`;
-      petal.style.animationDelay = `${Math.random() * -18}s`;
-      petal.style.setProperty("--sway", `${(Math.random() - 0.5) * 90}px`);
-      sakuraLayer.appendChild(petal);
+    const totalItems = 48;
+
+    function createBlossomSVG(size, shade) {
+      return `
+        <svg class="blossom" width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g fill="${shade}">
+            <path d="M32 30 C24 18, 22 6, 32 4 C42 6, 40 18, 32 30 Z" />
+            <path d="M32 30 C24 18, 22 6, 32 4 C42 6, 40 18, 32 30 Z" transform="rotate(72 32 32)" />
+            <path d="M32 30 C24 18, 22 6, 32 4 C42 6, 40 18, 32 30 Z" transform="rotate(144 32 32)" />
+            <path d="M32 30 C24 18, 22 6, 32 4 C42 6, 40 18, 32 30 Z" transform="rotate(216 32 32)" />
+            <path d="M32 30 C24 18, 22 6, 32 4 C42 6, 40 18, 32 30 Z" transform="rotate(288 32 32)" />
+          </g>
+          <circle cx="32" cy="32" r="5" fill="#e57ca0" />
+          <circle cx="32" cy="32" r="2.4" fill="#ffe6f0" />
+        </svg>
+      `;
+    }
+
+    const blossomShades = ["#ffc2d9", "#ffadc9", "#f8b4cf", "#ffd1e3"];
+
+    for (let i = 0; i < totalItems; i++) {
+      const item = document.createElement("span");
+      const isBlossom = Math.random() < 0.45; // 45% full 5-petal flowers, 55% petals
+
+      item.className = isBlossom ? "sakura-item" : "sakura-item petal";
+
+      if (isBlossom) {
+        const size = Math.round(Math.random() * 18 + 18); // 18px to 36px blossoms
+        const shade = blossomShades[Math.floor(Math.random() * blossomShades.length)];
+        item.innerHTML = createBlossomSVG(size, shade);
+      } else {
+        const width = Math.random() * 12 + 12; // 12px to 24px petals
+        item.style.width = `${width}px`;
+        item.style.height = `${width * 0.7}px`;
+      }
+
+      const isFar = Math.random() < 0.25;
+      item.style.left = `${Math.random() * 100}%`;
+      item.style.opacity = isFar
+        ? (Math.random() * 0.25 + 0.35).toFixed(2)
+        : (Math.random() * 0.28 + 0.65).toFixed(2);
+      if (isFar) item.style.filter = "blur(1.2px)";
+
+      item.style.animationDuration = `${(Math.random() * 9 + 9).toFixed(2)}s`;
+      item.style.animationDelay = `${(Math.random() * -18).toFixed(2)}s`;
+      item.style.setProperty("--sway", `${((Math.random() - 0.5) * 120).toFixed(0)}px`);
+
+      sakuraLayer.appendChild(item);
     }
 
     const copyBtn = document.getElementById("copy-btn");
