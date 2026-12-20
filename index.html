@@ -4,24 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anastasia · @a_nastasia_k.47</title>
-
-  <!-- Elegant serif + clean sans-serif fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
     rel="stylesheet"
   />
-
   <style>
     :root {
-      /* Background & Card Colors */
       --bg-top: #ffeff4;
       --bg-mid: #ffe6ee;
       --bg-bottom: #ffedf3;
       --card-bg: #ffffff;
-
-      /* Text & Accent Colors */
       --gold: #b48a3e;
       --text-main: #2a2426;
       --text-muted: #6e6367;
@@ -31,17 +25,11 @@
       --rose-soft-bg: #fdf2f6;
       --live-red: #dc3c59;
       --black-btn: #0e0e10;
-
-      /* Shadows */
       --card-shadow: 0 12px 32px rgba(185, 76, 112, 0.08);
       --btn-shadow: 0 8px 20px rgba(185, 76, 112, 0.25);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Inter", system-ui, -apple-system, sans-serif;
@@ -53,9 +41,6 @@
       padding: 40px 18px 48px;
     }
 
-    /* ================================
-       FALLING SAKURA PETALS BACKGROUND
-       ================================ */
     #sakura-layer {
       position: fixed;
       inset: 0;
@@ -77,20 +62,11 @@
     }
 
     @keyframes fall {
-      0% {
-        transform: translate3d(0, -10vh, 0) rotate(0deg) rotateX(0deg);
-      }
-      50% {
-        transform: translate3d(var(--sway, 40px), 50vh, 0) rotate(180deg) rotateX(60deg);
-      }
-      100% {
-        transform: translate3d(calc(var(--sway, 40px) * -0.4), 115vh, 0) rotate(360deg) rotateX(120deg);
-      }
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg) rotateX(0deg); }
+      50% { transform: translate3d(var(--sway, 40px), 50vh, 0) rotate(180deg) rotateX(60deg); }
+      100% { transform: translate3d(calc(var(--sway, 40px) * -0.4), 115vh, 0) rotate(360deg) rotateX(120deg); }
     }
 
-    /* ================================
-       MAIN PAGE CONTAINER
-       ================================ */
     .container {
       position: relative;
       z-index: 1;
@@ -102,9 +78,6 @@
       gap: 24px;
     }
 
-    /* ================================
-       PROFILE HEADER
-       ================================ */
     .profile {
       text-align: center;
       display: flex;
@@ -156,23 +129,9 @@
       letter-spacing: -0.01em;
     }
 
-    .handle {
-      font-size: 0.96rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-      font-weight: 500;
-    }
+    .handle { font-size: 0.96rem; color: var(--text-muted); margin-bottom: 14px; font-weight: 500; }
+    .bio { font-size: 0.98rem; line-height: 1.55; color: #3f3639; max-width: 440px; }
 
-    .bio {
-      font-size: 0.98rem;
-      line-height: 1.55;
-      color: #3f3639;
-      max-width: 440px;
-    }
-
-    /* ================================
-       WHITE CARDS
-       ================================ */
     .card {
       width: 100%;
       background: var(--card-bg);
@@ -191,20 +150,9 @@
       letter-spacing: 0.01em;
     }
 
-    .card-title.uppercase {
-      font-size: 1.45rem;
-      letter-spacing: 0.06em;
-    }
+    .card-title.uppercase { font-size: 1.45rem; letter-spacing: 0.06em; }
+    .card-subtitle { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 22px; }
 
-    .card-subtitle {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 22px;
-    }
-
-    /* ================================
-       COMMUNITY BUTTON + COPY BOX + QR
-       ================================ */
     .btn-gradient {
       display: flex;
       align-items: center;
@@ -223,10 +171,7 @@
       margin-bottom: 18px;
     }
 
-    .btn-gradient:hover {
-      transform: translateY(-2px);
-      opacity: 0.96;
-    }
+    .btn-gradient:hover { transform: translateY(-2px); opacity: 0.96; }
 
     .copy-box {
       display: flex;
@@ -259,16 +204,10 @@
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.1s ease;
     }
 
-    .copy-btn:hover {
-      background: #fff5f8;
-    }
-
-    .copy-btn:active {
-      transform: scale(0.96);
-    }
+    .copy-btn:hover { background: #fff5f8; }
+    .copy-btn:active { transform: scale(0.96); }
 
     .qr-wrap {
       display: inline-flex;
@@ -280,26 +219,10 @@
       margin-bottom: 12px;
     }
 
-    .qr-wrap img {
-      width: 148px;
-      height: 148px;
-      display: block;
-    }
+    .qr-wrap img { width: 148px; height: 148px; display: block; }
+    .qr-caption { font-size: 0.82rem; color: var(--text-muted); }
 
-    .qr-caption {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    /* ================================
-       SOCIAL LINK BUTTONS
-       ================================ */
-    .social-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 18px;
-    }
+    .social-list { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
 
     .btn-pill {
       display: flex;
@@ -315,39 +238,13 @@
       transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn-pill:hover {
-      transform: translateY(-2px);
-    }
+    .btn-pill:hover { transform: translateY(-2px); }
+    .btn-black { background: var(--black-btn); color: #ffffff; box-shadow: 0 6px 16px rgba(14, 14, 16, 0.16); }
+    .btn-black:hover { background: #222226; }
+    .btn-outline { background: #ffffff; color: var(--text-main); border: 1.5px solid var(--rose-border); }
+    .btn-outline:hover { background: #fff9fb; border-color: #d9a7b8; }
 
-    .btn-black {
-      background: var(--black-btn);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(14, 14, 16, 0.16);
-    }
-
-    .btn-black:hover {
-      background: #222226;
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--text-main);
-      border: 1.5px solid var(--rose-border);
-    }
-
-    .btn-outline:hover {
-      background: #fff9fb;
-      border-color: #d9a7b8;
-    }
-
-    /* Bottom info pills inside "Folge mir" */
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 20px;
-    }
+    .tag-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
 
     .tag-pill {
       display: inline-flex;
@@ -360,55 +257,29 @@
       color: var(--text-muted);
       font-size: 0.78rem;
       font-weight: 600;
-      text-decoration: none;
     }
 
-    /* Second channel card tweaks */
-    .second-channel-text {
-      font-size: 0.92rem;
-      line-height: 1.55;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
+    .second-channel-text { font-size: 0.92rem; line-height: 1.55; color: var(--text-muted); margin-bottom: 20px; }
+    .second-channel-text strong { color: var(--text-main); }
 
-    .second-channel-text strong {
-      color: var(--text-main);
-    }
-
-    /* ================================
-       FOOTER
-       ================================ */
-    footer {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      text-align: center;
-      padding: 6px 0 12px;
-    }
+    footer { font-size: 0.85rem; color: var(--text-muted); text-align: center; padding: 6px 0 12px; }
 
     @media (max-width: 480px) {
-      .name {
-        font-size: 2.35rem;
-      }
-      .card {
-        padding: 28px 20px;
-      }
+      .name { font-size: 2.35rem; }
+      .card { padding: 28px 20px; }
     }
   </style>
 </head>
 <body>
-  <!-- Falling sakura petals container -->
   <div id="sakura-layer" aria-hidden="true"></div>
 
   <main class="container">
-    <!-- PROFILE SECTION -->
     <header class="profile">
       <div class="avatar-wrap">
-        <!-- EDIT THIS: Put your profile photo in the same folder and update the filename -->
-        <img src="profile.jpg" alt="Anastasia" />
+        <img src="Gemini_Generated_Image_258bf6c49ea33123.jpeg" alt="Anastasia" />
       </div>
 
       <span class="live-badge">LIVE</span>
-
       <h1 class="name">Anastasia</h1>
       <p class="handle">@a_nastasia_k.47 · 🌸 🦁</p>
       <p class="bio">
@@ -417,17 +288,11 @@
       </p>
     </header>
 
-    <!-- CARD 1: SAKURA FLOWERS COMMUNITY -->
     <section class="card">
       <h2 class="card-title uppercase">🌸 SAKURA FLOWERS 🌸</h2>
       <p class="card-subtitle">Let's form a community!</p>
 
-      <a
-        class="btn-gradient"
-        href="https://tiktok.me/group/ZGd46fWEM/"
-        target="_blank"
-        rel="noopener"
-      >
+      <a class="btn-gradient" href="https://tiktok.me/group/ZGd46fWEM/" target="_blank" rel="noopener">
         💬 Jetzt der Gruppe beitreten
       </a>
 
@@ -437,7 +302,6 @@
       </div>
 
       <div class="qr-wrap">
-        <!-- Auto-generates a pink scannable QR code matching your group link -->
         <img
           src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://tiktok.me/group/ZGd46fWEM/&color=b94c70&bgcolor=ffffff"
           alt="QR-Code für die TikTok-Gruppe"
@@ -446,54 +310,23 @@
       <p class="qr-caption">QR-Code mit dem Handy scannen, um direkt beizutreten</p>
     </section>
 
-    <!-- CARD 2: FOLGE MIR -->
     <section class="card">
       <h2 class="card-title">Folge mir</h2>
 
       <div class="social-list">
-        <!-- EDIT THESE: Replace the href URLs with your exact profile links -->
-        <a
-          class="btn-pill btn-black"
-          href="https://www.tiktok.com/@a_nastasia_k.47"
-          target="_blank"
-          rel="noopener"
-        >
+        <a class="btn-pill btn-black" href="https://www.tiktok.com/@a_nastasia_k.47" target="_blank" rel="noopener">
           🎵 TikTok · @a_nastasia_k.47
         </a>
-
-        <a
-          class="btn-pill btn-outline"
-          href="https://www.youtube.com/@CocoSykes257"
-          target="_blank"
-          rel="noopener"
-        >
+        <a class="btn-pill btn-outline" href="https://www.youtube.com/@CocoSykes257" target="_blank" rel="noopener">
           ▶️ YouTube · CocoSykes257
         </a>
-
-        <a
-          class="btn-pill btn-outline"
-          href="https://www.twitch.tv/Destructor696X"
-          target="_blank"
-          rel="noopener"
-        >
+        <a class="btn-pill btn-outline" href="https://www.twitch.tv/Destructor696X" target="_blank" rel="noopener">
           🎮 Twitch · Destructor696X
         </a>
-
-        <a
-          class="btn-pill btn-outline"
-          href="https://www.instagram.com/http_ungeraechtewelt_999"
-          target="_blank"
-          rel="noopener"
-        >
+        <a class="btn-pill btn-outline" href="https://www.instagram.com/http_ungeraechtewelt_999" target="_blank" rel="noopener">
           📸 Instagram · http_ungeraechtewelt_999
         </a>
-
-        <a
-          class="btn-pill btn-outline"
-          href="https://discord.gg/YOUR_INVITE_CODE"
-          target="_blank"
-          rel="noopener"
-        >
+        <a class="btn-pill btn-outline" href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener">
           💬 Discord · Server beitreten
         </a>
       </div>
@@ -504,7 +337,6 @@
       </div>
     </section>
 
-    <!-- CARD 3: MEIN ZWEITER KANAL -->
     <section class="card">
       <h2 class="card-title">📚 Mein zweiter Kanal</h2>
       <p class="second-channel-text">
@@ -512,50 +344,32 @@
         Tipps, Vokabeln &amp; Alltagssprache für dich
       </p>
 
-      <a
-        class="btn-pill btn-black"
-        href="https://www.tiktok.com/@sprachkurs_2002"
-        target="_blank"
-        rel="noopener"
-      >
+      <a class="btn-pill btn-black" href="https://www.tiktok.com/@sprachkurs_2002" target="_blank" rel="noopener">
         🎵 TikTok · @sprachkurs_2002
       </a>
     </section>
 
-    <!-- FOOTER -->
     <footer>© 2026 Anastasia 🌸</footer>
   </main>
 
   <script>
-    // Generate smooth falling sakura petals
     const sakuraLayer = document.getElementById("sakura-layer");
-    const petalCount = 24;
-
-    for (let i = 0; i < petalCount; i++) {
+    for (let i = 0; i < 24; i++) {
       const petal = document.createElement("span");
       petal.className = "petal";
-
-      const size = Math.random() * 8 + 8; // 8px to 16px
-      const left = Math.random() * 100; // 0% to 100% width
-      const duration = Math.random() * 8 + 10; // 10s to 18s
-      const delay = Math.random() * -18; // already falling on page load
-      const sway = (Math.random() - 0.5) * 90; // left/right drift
-
+      const size = Math.random() * 8 + 8;
       petal.style.width = `${size}px`;
       petal.style.height = `${size * 0.72}px`;
-      petal.style.left = `${left}%`;
+      petal.style.left = `${Math.random() * 100}%`;
       petal.style.opacity = (Math.random() * 0.4 + 0.4).toFixed(2);
-      petal.style.animationDuration = `${duration}s`;
-      petal.style.animationDelay = `${delay}s`;
-      petal.style.setProperty("--sway", `${sway}px`);
-
+      petal.style.animationDuration = `${Math.random() * 8 + 10}s`;
+      petal.style.animationDelay = `${Math.random() * -18}s`;
+      petal.style.setProperty("--sway", `${(Math.random() - 0.5) * 90}px`);
       sakuraLayer.appendChild(petal);
     }
 
-    // Copy link button functionality
     const copyBtn = document.getElementById("copy-btn");
     const groupUrl = document.getElementById("group-url").textContent.trim();
-
     copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(groupUrl);
@@ -567,11 +381,8 @@
         document.execCommand("copy");
         temp.remove();
       }
-
       copyBtn.textContent = "Kopiert!";
-      setTimeout(() => {
-        copyBtn.textContent = "Kopieren";
-      }, 1800);
+      setTimeout(() => { copyBtn.textContent = "Kopieren"; }, 1800);
     });
   </script>
 </body>
