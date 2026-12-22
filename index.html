@@ -421,6 +421,9 @@
       .name { font-size: 2.45rem; }
       .card { padding: 28px 20px; }
       .avatar-wrap { width: 158px; height: 158px; }
+   textarea.waitlist-input {
+      resize: vertical;
+      min-height: 96px;
     }
   </style>
 </head>
@@ -535,7 +538,12 @@
           <option value="A2">A2 (Grundlagen)</option>
           <option value="B1">B1 (Mittelstufe)</option>
           <option value="B2">B2 (Fortgeschritten)</option>
-        </select>
+        <textarea
+          class="waitlist-input"
+          name="message"
+          rows="4"
+          placeholder="Nachricht (optional) – z. B. deine Ziele oder Fragen"
+        ></textarea>
         <button class="btn-gradient" type="submit" style="margin-bottom: 0; margin-top: 4px;">
           Auf die Warteliste setzen
         </button>
