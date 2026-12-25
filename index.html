@@ -15,19 +15,19 @@
       --bg-top: #ffeff4;
       --bg-mid: #ffe3ed;
       --bg-bottom: #fff0f5;
-      --card-bg: rgba(255, 255, 255, 0.86);
-      --card-border: rgba(226, 190, 203, 0.9);
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --card-border: rgba(224, 184, 198, 0.88);
       --gold: #b48a3e;
       --gold-light: #d8b26a;
       --text-main: #2a2426;
-      --text-muted: #6e6367;
+      --text-muted: #665b5f;
       --rose-dark: #b94c70;
       --rose-light: #ec7fa5;
-      --rose-border: #e2becb;
+      --rose-border: #e0b8c6;
       --rose-soft-bg: #fdf0f5;
       --live-red: #dc3c59;
       --black-btn: #111114;
-      --card-shadow: 0 14px 38px rgba(185, 76, 112, 0.11);
+      --card-shadow: 0 14px 36px rgba(185, 76, 112, 0.12);
       --btn-shadow: 0 10px 24px rgba(185, 76, 112, 0.28);
     }
 
@@ -38,8 +38,8 @@
       color: var(--text-main);
       background:
         radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
-        radial-gradient(circle at 85% 22%, rgba(255, 214, 229, 0.75) 0%, transparent 48%),
-        radial-gradient(circle at 50% 85%, rgba(244, 206, 146, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 85% 22%, rgba(255, 214, 229, 0.78) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(244, 206, 146, 0.22) 0%, transparent 50%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
       min-height: 100vh;
       overflow-x: hidden;
@@ -133,7 +133,7 @@
       background: linear-gradient(135deg, var(--rose-dark) 0%, var(--rose-light) 55%, var(--gold-light) 100%);
       box-shadow:
         0 14px 32px rgba(185, 76, 112, 0.24),
-        0 0 0 6px rgba(255, 255, 255, 0.55);
+        0 0 0 6px rgba(255, 255, 255, 0.65);
       margin-bottom: 16px;
       overflow: hidden;
     }
@@ -203,7 +203,7 @@
       background: var(--card-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--card-border);
+      border: 1.5px solid var(--card-border);
       border-radius: 30px;
       padding: 34px 26px;
       text-align: center;
@@ -272,7 +272,7 @@
       justify-content: space-between;
       gap: 10px;
       background: var(--rose-soft-bg);
-      border: 1px solid #f4dce5;
+      border: 1px solid #eccfd9;
       border-radius: 15px;
       padding: 8px 10px 8px 14px;
       margin-bottom: 22px;
@@ -292,7 +292,7 @@
       flex-shrink: 0;
       background: #ffffff;
       color: var(--rose-dark);
-      border: 1px solid #efd5df;
+      border: 1px solid var(--rose-border);
       border-radius: 999px;
       padding: 7px 16px;
       font-size: 0.82rem;
@@ -308,7 +308,7 @@
       display: inline-flex;
       padding: 13px;
       border-radius: 18px;
-      border: 1px solid #f2dce5;
+      border: 1.5px solid #eccfd9;
       background: #ffffff;
       box-shadow: 0 6px 18px rgba(185, 76, 112, 0.08);
       margin-bottom: 12px;
@@ -347,15 +347,16 @@
     }
 
     .btn-outline {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.96);
       color: var(--text-main);
       border: 1.5px solid var(--rose-border);
+      box-shadow: 0 3px 10px rgba(185, 76, 112, 0.05);
     }
 
     .btn-outline:hover {
       background: #fff7fa;
       border-color: #d69db1;
-      box-shadow: 0 6px 16px rgba(185, 76, 112, 0.09);
+      box-shadow: 0 6px 16px rgba(185, 76, 112, 0.1);
     }
 
     .tag-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
@@ -366,8 +367,8 @@
       gap: 6px;
       padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid var(--rose-border);
-      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid var(--rose-border);
+      background: rgba(255, 255, 255, 0.95);
       color: var(--text-muted);
       font-size: 0.78rem;
       font-weight: 600;
@@ -391,7 +392,7 @@
       padding: 13px 16px;
       border-radius: 14px;
       border: 1.5px solid var(--rose-border);
-      background: rgba(255, 255, 255, 0.95);
+      background: #ffffff;
       font-family: inherit;
       font-size: 0.94rem;
       color: var(--text-main);
@@ -401,7 +402,12 @@
 
     .waitlist-input:focus {
       border-color: var(--rose-dark);
-      box-shadow: 0 0 0 3px rgba(185, 76, 112, 0.12);
+      box-shadow: 0 0 0 3px rgba(185, 76, 112, 0.14);
+    }
+
+    textarea.waitlist-input {
+      resize: vertical;
+      min-height: 96px;
     }
 
     .waitlist-note {
@@ -421,9 +427,6 @@
       .name { font-size: 2.45rem; }
       .card { padding: 28px 20px; }
       .avatar-wrap { width: 158px; height: 158px; }
-    } textarea.waitlist-input {
-      resize: vertical;
-      min-height: 96px;
     }
   </style>
 </head>
@@ -483,7 +486,7 @@
         <a class="btn-pill btn-outline" href="https://www.instagram.com/http_ungeraechtewelt_999" target="_blank" rel="noopener">
           📸 Instagram · http_ungeraechtewelt_999
         </a>
-        <a class="btn-pill btn-outline" href="https://discord.gg/Bm5vsCdgNB" target="_blank" rel="noopener">
+        <a class="btn-pill btn-outline" href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener">
           💬 Discord · Server beitreten
         </a>
       </div>
@@ -501,9 +504,20 @@
         Tipps, Vokabeln &amp; Alltagssprache für dich
       </p>
 
-      <a class="btn-pill btn-black" href="https://www.tiktok.com/@sprachkurs_2002" target="_blank" rel="noopener">
-        🎵 TikTok · @sprachkurs_2002
-      </a>
+      <div class="social-list" style="margin-top: 0;">
+        <a class="btn-pill btn-black" href="https://www.tiktok.com/@sprachkurs_2002" target="_blank" rel="noopener">
+          🎵 TikTok · @sprachkurs_2002
+        </a>
+        <a
+          class="btn-gradient"
+          href="https://anastasia20020725.github.io/Sprachkurs2002_App/"
+          target="_blank"
+          rel="noopener"
+          style="margin-bottom: 0;"
+        >
+          📱 Zur Sprachkurs_2002 Lern-App
+        </a>
+      </div>
     </section>
 
     <section class="card">
